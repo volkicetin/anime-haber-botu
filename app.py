@@ -6,9 +6,22 @@ import gradio as gr
 DB_FILE = "haberler.json"
 AFFILIATE_ID = "6934375"
 
+# Mobil ve masaüstü ekranlar için tam uyumlu tasarım ayarları
+custom_css = """
+.gradio-container {
+    max-width: 850px !important;
+    margin: 0 auto !important;
+    padding: 10px !important;
+}
+@media (max-width: 600px) {
+    h1 { font-size: 1.4rem !important; }
+    h3 { font-size: 1.1rem !important; }
+}
+"""
+
 
 def create_playasia_link(query=""):
-    base_url = "https://play-asia.com"
+    base_url = "https://play-asia.com" + "/en/"
     if query and query.lower() != "anime":
         encoded_query = urllib.parse.quote_plus(query)
         return f"{base_url}search/{encoded_query}?affiliate_id={AFFILIATE_ID}"
@@ -53,11 +66,15 @@ def display_news():
 
 def display_footer():
     news_count = len(load_news_data())
+    badge_url = (
+        "https://laobi.icu"
+        + "/badge?page_id=volkancetin.anime-haberleri&left_color=grey&right_color=blue&left_text=Ziyaret%C3%A7i%20Say%C4%B1s%C4%B1"
+    )
     return f"""
     <div style="margin-top: 30px; padding: 15px; border-top: 1px solid #e0e0e0; text-align: center; color: #666; font-size: 14px;">
         <p>📰 Arşivdeki Toplam Haber: <strong>{news_count}</strong></p>
         <p>
-            <img src="https://seeyoufarm.com" alt="Ziyaretçi Sayacı"/>
+            <img src="{badge_url}" alt="Ziyaretçi Sayacı"/>
         </p>
         <p style="font-size: 12px; color: #888;">*Bu sayfada yer alan Playasia ürün bağlantıları satış ortaklığı (affiliate) kapsamındadır.</p>
     </div>
@@ -67,7 +84,6 @@ def display_footer():
 with gr.Blocks(title="Anime Haber Bülteni") as demo:
     gr.Markdown("# 🎌 Günlük Popüler Anime Haberleri (Türkçe Özet)")
 
-    # Üst Vitrin Reklam Alanı
     top_banner_link = create_playasia_link()
     gr.HTML(f"""
     <div style="background: linear-gradient(90deg, #0f2027 0%, #203a43 50%, #2c5364 100%); padding: 16px; border-radius: 10px; text-align: center; margin-bottom: 20px; border: 1px solid #3a6073;">
@@ -80,4 +96,4 @@ with gr.Blocks(title="Anime Haber Bülteni") as demo:
     news_feed = gr.Markdown(value=display_news)
     footer_area = gr.HTML(value=display_footer)
 
-demo.launch(theme=gr.themes.Soft())
+demo.launch(theme=gr.themes.Soft(), css=custom_css)
