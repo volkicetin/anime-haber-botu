@@ -91,7 +91,7 @@ def analyze_and_summarize(title, synopsis):
     Detay: {synopsis[:600]}
     """
     response = client.models.generate_content(
-        model="gemini-2.5-flash", contents=prompt
+        model="gemini-3.5-flash-lite", contents=prompt
     )
     clean_text = (
         response.text.strip().replace("```json", "").replace("```", "").strip()
