@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Depoyu Cek
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Python Kur
         uses: actions/setup-python@v5
@@ -38,4 +40,4 @@ jobs:
           git add .
           git commit -m "Gunluk anime haberi eklendi" || echo "Degisiklik yok"
           git push origin main
-          git push --force https://volkancetin:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/volkancetin/anime-haberleri HEAD:main
+          git push --force https://volkancetin:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/volkancetin/anime-haberleri main
