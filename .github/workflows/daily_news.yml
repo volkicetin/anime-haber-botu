@@ -35,8 +35,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add haberler.json
-          git commit -m "Gunluk anime haberi eklendi" || exit 0
-          git pull --rebase origin main
-          git push
-          git push --force https://volkancetin:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/volkancetin/anime-haberleri main
+          git add .
+          git commit -m "Gunluk anime haberi eklendi" || echo "Degisiklik yok"
+          git push origin main
+          git push --force https://volkancetin:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/volkancetin/anime-haberleri HEAD:main
