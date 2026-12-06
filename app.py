@@ -21,7 +21,7 @@ custom_css = """
 
 
 def create_playasia_link(query=""):
-    base_url = "https://play-asia.com" + "/en/"
+    base_url = "https://www.play-asia.com" + "/en/"
     if query and query.lower() != "anime":
         encoded_query = urllib.parse.quote_plus(query)
         return f"{base_url}search/{encoded_query}?affiliate_id={AFFILIATE_ID}"
