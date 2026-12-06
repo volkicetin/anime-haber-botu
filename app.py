@@ -15,14 +15,24 @@ def create_playasia_link(query=""):
     return f"{base_url}?affiliate_id={AFFILIATE_ID}"
 
 
-def display_news():
+def load_news_data():
     if not os.path.exists(DB_FILE):
-        return (
-            "Henüz haber eklenmedi. Lütfen ilk veri çekme işlemini başlatın."
-        )
+        return []
+    try:
+        with open(DB_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, list) else []
+    except Exception:
+        return []
 
-    with open(DB_FILE, "r", encoding="utf-8") as f:
-        news_list = json.load(f)
+
+def display_news():
+    news_list = load_news_data()
+    if not news_list:
+        return (
+            "⏳ **Haberler şu an hazırlanıyor...** Lütfen birkaç dakika sonra"
+            " sayfayı yenileyin."
+        )
 
     markdown_output = ""
     for index, item in enumerate(news_list):
@@ -41,7 +51,20 @@ def display_news():
     return markdown_output
 
 
-with gr.Blocks(theme=gr.themes.Soft(), title="Anime Haber Bülteni") as demo:
+def display_footer():
+    news_count = len(load_news_data())
+    return f"""
+    <div style="margin-top: 30px; padding: 15px; border-top: 1px solid #e0e0e0; text-align: center; color: #666; font-size: 14px;">
+        <p>📰 Arşivdeki Toplam Haber: <strong>{news_count}</strong></p>
+        <p>
+            <img src="https://seeyoufarm.com" alt="Ziyaretçi Sayacı"/>
+        </p>
+        <p style="font-size: 12px; color: #888;">*Bu sayfada yer alan Playasia ürün bağlantıları satış ortaklığı (affiliate) kapsamındadır.</p>
+    </div>
+    """
+
+
+with gr.Blocks(title="Anime Haber Bülteni") as demo:
     gr.Markdown("# 🎌 Günlük Popüler Anime Haberleri (Türkçe Özet)")
 
     # Üst Vitrin Reklam Alanı
@@ -55,10 +78,6 @@ with gr.Blocks(theme=gr.themes.Soft(), title="Anime Haber Bülteni") as demo:
     """)
 
     news_feed = gr.Markdown(value=display_news)
+    footer_area = gr.HTML(value=display_footer)
 
-    gr.Markdown(
-        "*Not: Bu sayfada yer alan Playasia ürün bağlantıları satış ortaklığı"
-        " (affiliate) kapsamındadır.*"
-    )
-
-demo.launch()
+demo.launch(theme=gr.themes.Soft())
