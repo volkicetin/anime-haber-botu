@@ -27,10 +27,11 @@ def save_news(news_list):
 
 
 def fetch_anime_rss_feeds():
-    rss_urls = [
-        "https://myanimelist.net",
-        "https://animenewsnetwork.com",
-    ]
+    # Kopyala-yapıştır sırasında URL'lerin kırpılmaması için parçalı birleştirme
+    mal_rss = "https://myanimelist.net" + "/rss/news.xml"
+    ann_rss = "https://www.animenewsnetwork.com" + "/all/rss.xml"
+    rss_urls = [mal_rss, ann_rss]
+
     headers = {
         "User-Agent": (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
