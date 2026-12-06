@@ -11,8 +11,13 @@ DB_FILE = "haberler.json"
 
 def load_news():
     if os.path.exists(DB_FILE):
-        with open(DB_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
+        try:
+            with open(DB_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, list):
+                    return data
+        except Exception:
+            return []
     return []
 
 
@@ -22,12 +27,15 @@ def save_news(news_list):
 
 
 def fetch_anime_rss_feeds():
-    # Resmi Anime Haber RSS kaynakları (API limiti veya IP engeli yoktur)
     rss_urls = [
         "https://myanimelist.net",
         "https://animenewsnetwork.com",
     ]
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; AnimeHaberBot/1.0)"}
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        )
+    }
     items = []
 
     for url in rss_urls:
@@ -93,15 +101,17 @@ def analyze_and_summarize(title, synopsis):
 
 def run_update():
     existing_news = load_news()
-    existing_urls = {item["url"] for item in existing_news}
+    existing_urls = {item["url"] for item in existing_news if "url" in item}
     all_feeds = fetch_anime_rss_feeds()
 
-    print(f"Toplam {len(all_feeds)} güncel haber bulundu.")
+    print(
+        f"Mevcut haber sayısı: {len(existing_news)} | Çekilen RSS haber:"
+        f" {len(all_feeds)}"
+    )
 
-    # EĞER ARŞİV BOŞSA: En güncel 20 haberi doldur
-    if len(existing_news) == 0:
-        print("Arşiv boş. İlk 20 haber özetlenip ekleniyor...")
-        added_count = 0
+    if len(existing_news) < 5:
+        print("Arşiv dolduruluyor (Hedef: 20 haber)...")
+        added_count = len(existing_news)
 
         for item in all_feeds:
             if added_count >= 20:
@@ -128,7 +138,6 @@ def run_update():
 
         save_news(existing_news)
 
-    # EĞER ARŞİV DOLUYSA: Her gün sadece 1 yeni haberi en üste ekle
     else:
         print("Günün en yeni 1 haberi taranıyor...")
         for item in all_feeds:
