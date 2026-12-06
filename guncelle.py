@@ -27,9 +27,8 @@ def save_news(news_list):
 
 
 def fetch_anime_rss_feeds():
-    # Kopyala-yapıştır sırasında URL'lerin kırpılmaması için parçalı birleştirme
     mal_rss = "https://myanimelist.net" + "/rss/news.xml"
-    ann_rss = "https://www.animenewsnetwork.com" + "/all/rss.xml"
+    ann_rss = "https://animenewsnetwork.com" + "/all/rss.xml"
     rss_urls = [mal_rss, ann_rss]
 
     headers = {
