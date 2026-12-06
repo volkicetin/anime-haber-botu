@@ -5,6 +5,10 @@ on:
     - cron: '0 7 * * *' # Her gün Türkiye saati ile 10:00'da çalışır
   workflow_dispatch:
 
+concurrency:
+  group: anime-news-update
+  cancel-in-progress: false
+
 jobs:
   update-news:
     runs-on: ubuntu-latest
@@ -33,4 +37,5 @@ jobs:
           git config --local user.name "GitHub Action"
           git add haberler.json
           git commit -m "Gunluk anime haberi eklendi" || exit 0
+          git pull --rebase origin main
           git push
